@@ -1,150 +1,216 @@
-# 🎬 AUDITORÍA DE STREAMING GLOBAL 360°: ANÁLISIS DE AUDIENCIA Y DASHBOARD ANIMADO EN PYTHON 📊
+<div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+# 🎬 AUDITORÍA DE STREAMING GLOBAL 360°
+### Análisis de Audiencia, Storytelling con Datos y Dashboard Animado en Python 📊
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-Data_Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Seaborn](https://img.shields.io/badge/Seaborn-Statistical_Viz-4C72B0?style=for-the-badge&logo=python&logoColor=white)](https://seaborn.pydata.org/)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-FuncAnimation_16:9-11557C?style=for-the-badge&logo=plotly&logoColor=white)](https://matplotlib.org/)
 [![License](https://img.shields.io/badge/License-MIT-00C853?style=for-the-badge)](LICENSE)
 
-> **Repositorio sugerido:** `auditoria__streaming__global__360__python`  
-> **Autor:** Ing. Juancito Peña  
-> **Objetivo:** Transformar **15,000 registros globales** de reproducción en un **Dashboard Panorámico 16:9 animado** que revela **qué**, **cuándo**, **dónde** y **desde qué dispositivo** consume la audiencia mundial.
+<br/>
+
+![Portada — Auditoría de Streaming Global 360°](assets/portada_auditoria_streaming_360.png)
+
+> **Autor:** Ing. Juancito Peña · Data Analytics & Visualization  
+> **Propósito:** Transformar **14,999 sesiones globales (`56.45M` horas vistas)** en un **Dashboard Panorámico 16:9** (estático HD + animado en GIF) y una **suite de 4 visualizaciones individuales especializadas** que responden **qué**, **cuándo**, **dónde** y **desde qué pantalla** consume la audiencia mundial.
+
+</div>
 
 ---
 
-## 📑 TABLA DE CONTENIDOS
+## 📊 Resumen Ejecutivo de KPIs (Cifras Verificadas del Dataset)
 
-1. [🎯 Planteamiento del Problema y Narrativa de Negocio](#-planteamiento-del-problema-y-narrativa-de-negocio)
-2. [💡 Solución Implementada y Arquitectura Visual](#-solución-implementada-y-arquitectura-visual)
-3. [📂 Descripción del Set de Datos (`Auditoria_Streaming_Global_360.xlsx`)](#-descripción-del-set-de-datos-auditoria_streaming_global_360xlsx)
-4. [🔬 Análisis Exploratorio de Datos (EDA) y Hallazgos Clave](#-análisis-exploratorio-de-datos-eda-y-hallazgos-clave)
+| Métrica Clave | Valor Real | Insight Ejecutivo |
+| :--- | :---: | :--- |
+| **🎞️ Sesiones Analizadas** | **14,999** | Base transaccional granular (`2_Streaming_Global`) |
+| **⏱️ Volumen Total de Consumo** | **56.45M horas** | Distribuido en 5 géneros y 5 tipos de pantalla |
+| **🌍 Cobertura Geográfica** | **17 países** | El Top 3 concentra el **51.8%** y el Top 10 el **89.2%** global |
+| **📺 Pantalla Dominante** | **Smart TV (53.6%)** | **30.28M horas**, más del doble que Móvil (`23.2%`) |
+| **⏰ Prime Time Global** | **20:00 hrs (8:00 PM)** | Pico simultáneo en todos los géneros (`Acción: 3.81M`, `Sci-Fi: 3.66M`) |
+| **🔥 Pico Semanal Absoluto** | **Sábado · Acción** | **3,400 mil horas**, con relevo a **Ciencia Ficción** el domingo (`3,100k`) |
+
+---
+
+## 📑 Tabla de Contenidos
+
+1. [🎯 Planteamiento del Problema](#-planteamiento-del-problema)
+2. [🖼️ Galería Analítica: 4 Gráficos Separados por Tipo de Visualización](#️-galería-analítica-4-gráficos-separados-por-tipo-de-visualización)
+   - [1️⃣ Mapa de Calor (Heatmap) — Consumo Semanal por Género](#1️⃣-mapa-de-calor-heatmap--consumo-semanal-por-género)
+   - [2️⃣ Gráfico de Líneas (Serie Temporal) — Evolución Horaria y Prime Time](#2️⃣-gráfico-de-líneas-serie-temporal--evolución-horaria-y-prime-time)
+   - [3️⃣ Gráfico de Barras Verticales — Ranking por Dispositivo](#3️⃣-gráfico-de-barras-verticales--ranking-por-dispositivo)
+   - [4️⃣ Gráfico de Barras Horizontales — Top 10 Audiencia Global](#4️⃣-gráfico-de-barras-horizontales--top-10-audiencia-global)
+3. [🎞️ Dashboard Animado 360° (16:9 GIF)](#-dashboard-animado-360-169-gif)
+4. [📂 Estructura del Proyecto y Set de Datos](#-estructura-del-proyecto-y-set-de-datos)
 5. [🛠️ Stack Tecnológico](#-stack-tecnológico)
-6. [⚙️ Instalación, Entorno Virtual y Ejecución](#-instalación-entorno-virtual-y-ejecución)
+6. [⚙️ Instalación y Ejecución](#️-instalación-y-ejecución)
 7. [🧩 Anatomía del Código por Bloques](#-anatomía-del-código-por-bloques)
-8. [📸 Capturas de Pantalla del Código y Dashboard](#-capturas-de-pantalla-del-código-y-dashboard)
-9. [🚀 Decisiones Estratégicas Recomendadas](#-decisiones-estratégicas-recomendadas)
+8. [🚀 Matriz de Decisiones Estratégicas](#-matriz-de-decisiones-estratégicas)
 
 ---
 
-## 🎯 Planteamiento del Problema y Narrativa de Negocio
+## 🎯 Planteamiento del Problema
 
-Las plataformas de **streaming bajo demanda (OTT)** generan millones de eventos de reproducción diariamente. Sin embargo, los equipos de contenido y marketing suelen enfrentarse a tres obstáculos críticos al analizar tablas planas en Excel:
+Las plataformas de **streaming bajo demanda (OTT)** generan millones de eventos de reproducción cada día. Al analizar únicamente tablas planas en Excel, los equipos de programación, producto y marketing enfrentan tres puntos ciegos críticos:
 
-* ❌ **Ceguera de programación semanal:** No es evidente a simple vista qué género domina cada día de la semana ni en qué momento ocurre el cambio de preferencia de la audiencia.
-* ❌ **Desperdicio de presupuesto en estrenos:** Lanzar producciones insignia fuera de la **ventana horaria de máxima concurrencia (Prime Time)** reduce el impacto inicial y la tasa de retención.
-* ❌ **Falta de priorización geográfica y de dispositivos:** Sin cruzar las **horas vistas por país, región y pantalla**, se invierte por igual en mercados o dispositivos de bajo retorno.
-
----
-
-## 💡 Solución Implementada y Arquitectura Visual
-
-Se desarrolló un **pipeline automatizado de análisis y visualización en Python** que ingesta directamente el libro de Excel multi-hoja, limpia y agrega las métricas clave en millones de horas y renderiza un **Dashboard 360° en formato panorámico 16:9 (`2400 × 1350 px` a 150 DPI)** con animación progresiva exportable a `.gif`:
-
-1. **🟦 Panel 1 (Arriba Izquierda) — Mapa de Calor Semanal (`Heatmap`):** Cruza los **5 géneros principales** contra los **7 días de la semana**, resaltando automáticamente las **3 celdas de máximo impacto** con marcos vectoriales de color.
-2. **📈 Panel 2 (Arriba Derecha) — Evolución Horaria y Pico Prime Time:** Analiza el comportamiento hora por hora sobre **15,000 sesiones**, trazando una línea de alerta dorada exactamente a las **20:00 hrs (8:00 PM)**.
-3. **📺 Panel 3 (Abajo Izquierda) — Consumo por Dispositivo:** Ranking vertical que identifica la pantalla dominante (**Smart TV**) frente a dispositivos móviles y de escritorio.
-4. **🌎 Panel 4 (Abajo Derecha) — Top 10 Audiencia Global:** Ranking horizontal con jerarquía cromática tipo podio (**#1 Rosa Neón**, **#2–#3 Dorado**, **#4–#10 Azul Eléctrico**) enriquecido con siglas regionales (`NA`, `SA`, `EU`, `Asia`).
+* ❌ **Ceguera de programación semanal:** No es evidente qué género domina cada día ni en qué jornada ocurre el relevo de preferencia de la audiencia.
+* ❌ **Desperdicio de presupuesto en estrenos:** Lanzar títulos insignia fuera de la **ventana de máxima concurrencia (Prime Time)** reduce el alcance inicial y la retención.
+* ❌ **Falta de priorización geográfica y de hardware:** Sin cruzar **horas vistas por país, región y dispositivo**, se asigna el mismo presupuesto a mercados o pantallas de bajo retorno.
 
 ---
 
-## 📂 Descripción del Set de Datos (`Auditoria_Streaming_Global_360.xlsx`)
+## 🖼️ Galería Analítica: 4 Gráficos Separados por Tipo de Visualización
 
-El proyecto utiliza un libro de Excel estructurado en **dos hojas complementarias**:
-
-| Hoja de Excel | Registros | Estructura | Propósito Analítico |
-| :--- | :---: | :--- | :--- |
-| **`1_Matriz_Semanal`** | **5 filas × 7 cols** | Tabla cruzada (`Genero` vs. `Lunes`–`Domingo`) | Consumo semanal consolidado expresado en **miles de horas vistas**. |
-| **`2_Streaming_Global`** | **15,000 sesiones** | Tabla transaccional granular | Registro detallado por sesión con variables de tiempo, género, dispositivo, país y región. |
-
-### 📋 Diccionario de Variables Principales (`2_Streaming_Global`)
-
-* **`Genero`:** Categoría del contenido reproducido (*Acción, Ciencia Ficción, Comedia, Drama, Documentales*).
-* **`Hora_Inicio`:** Franja horaria de inicio de la sesión (`12:00` a `23:00`).
-* **`Dispositivo`:** Hardware utilizado (*Smart TV, Móvil, Laptop, Tablet, Consola*).
-* **`Pais` y `Region`:** Ubicación geográfica del espectador agrupada en regiones globales (*Norteamérica, Sudamérica, Europa, Asia, Centroamérica y Caribe, Oceanía*).
-* **`Horas_Vistas`:** Duración total consumida en la sesión, transformada a **Millones (`1e6`)** en el pipeline.
+Para facilitar presentaciones ejecutivas, auditorías por área y lectura sin saturación visual, el dashboard 360° fue descompuesto en **4 gráficos individuales en alta resolución (180 DPI)** generados automáticamente por [`generar_visuales.py`](generar_visuales.py).
 
 ---
 
-## 🔬 Análisis Exploratorio de Datos (EDA) y Hallazgos Clave
+### 1️⃣ Mapa de Calor (`Heatmap`) — Consumo Semanal por Género
 
-Tras ejecutar el procesamiento y limpieza de tipos (`pd.to_numeric`), el **EDA** reveló cuatro patrones determinantes:
+![Gráfico 1 — Mapa de Calor Semanal por Género](assets/01_heatmap_semanal_generos.png)
 
-### 1️⃣ Comportamiento Semanal por Género (`1_Matriz_Semanal`)
-* **🔥 Pico Máximo Absoluto:** **Acción** el **Sábado** lidera toda la semana con **3,400 mil horas**, precedido por el **Viernes** con **2,800 mil horas**.
-* **🔄 Relevo Dominical:** El **Domingo**, la audiencia migra hacia **Ciencia Ficción**, que alcanza **3,100 mil horas** y supera a *Acción*.
-* **📉 Consumo Base:** **Documentales** mantiene el volumen más bajo y estable de lunes a domingo.
+* **Tipo de gráfico:** Mapa de Calor Matricial (`seaborn.heatmap`) con escala secuencial `Purples` y marcos vectoriales (`matplotlib.patches.Rectangle`).
+* **¿Por qué este gráfico?** Es el formato óptimo para cruzar **dos variables categóricas** (`Género` × `Día de la Semana`) y detectar al instante concentraciones extremas mediante intensidad cromática.
+* **Qué revela el análisis:**
+  * **🟡 Viernes · Acción (`2,800k` horas):** Marca el inicio del pico de fin de semana.
+  * **🩷 Sábado · Acción (`3,400k` horas):** Máximo absoluto de toda la semana.
+  * **🔵 Domingo · Ciencia Ficción (`3,100k` horas):** Se produce un relevo claro de audiencia hacia *Ciencia Ficción*, superando a *Acción*.
+  * **📉 Documentales:** Mantiene el consumo más bajo y plano de lunes a domingo.
+* **Decisión sugerida:** Estrenar blockbusters de **Acción** viernes/sábado y reservar los domingos para lanzamientos de **Ciencia Ficción**.
 
-### 2️⃣ Dinámica Horaria (`Hora_Inicio`)
-* **⏰ Explosión a las 8:00 PM (`20:00`):** Todos los géneros convergen en su **pico máximo diario simultáneo** a las **20:00 hrs**, liderados por **Acción** y **Ciencia Ficción**, seguidos de una caída pronunciada a partir de las `21:00`.
+---
 
-### 3️⃣ Dominio por Tipo de Pantalla (`Dispositivo`)
-* **🏆 Líder Indiscutible:** **Smart TV** encabeza el consumo global en millones de horas, duplicando ampliamente al segundo lugar (**Móvil**), seguido por **Laptop**, **Tablet** y **Consola**.
+### 2️⃣ Gráfico de Líneas (`Lineplot` / Serie Temporal) — Evolución Horaria y Prime Time
 
-### 4️⃣ Concentración Geográfica (`Top 10 Países`)
-* **🥇 Mercado #1 Mundial:** **Estados Unidos (`NA`)** lidera el ranking global, escoltado en el podio por **Brasil (`SA`)** en segundo lugar y **Reino Unido (`EU`)** en tercero, seguidos por **México (`NA`)**, **India (`Asia`)** y **Corea del Sur (`Asia`)**.
+![Gráfico 2 — Evolución Horaria y Pico Prime Time](assets/02_evolucion_horaria_prime_time.png)
+
+* **Tipo de gráfico:** Serie Temporal Multi-línea (`seaborn.lineplot`) con marcadores circulares, banda sombreada de **Prime Time (`19:00–21:00`)** y línea de referencia vertical (`axvline`) a las `20:00`.
+* **¿Por qué este gráfico?** Permite visualizar **tendencias continuas en el tiempo**, comparar pendientes entre géneros y ubicar el punto exacto de convergencia máxima.
+* **Qué revela el análisis:**
+  * **⏰ Convergencia a las `20:00` hrs (8:00 PM):** Los tres géneros alcanzan simultáneamente su máximo diario: **Acción (`3.81M`)**, **Ciencia Ficción (`3.66M`)** y **Documentales (`1.48M`)**.
+  * **📉 Caída post-Prime Time:** A partir de las `21:00` hrs el consumo desciende de forma pronunciada en todos los segmentos.
+* **Decisión sugerida:** Programar notificaciones push, campañas en redes y estrenos en vivo entre las **19:30 y 20:00 hrs** para capturar la cresta de audiencia.
+
+---
+
+### 3️⃣ Gráfico de Barras Verticales (`Bar Chart`) — Ranking por Dispositivo
+
+![Gráfico 3 — Consumo Global por Dispositivo](assets/03_consumo_por_dispositivo.png)
+
+* **Tipo de gráfico:** Barras Verticales (`matplotlib.axes.Axes.bar`) con codificación de énfasis (líder en **dorado `#ffbe0b`**, resto en **púrpura `#7b2cbf`**) y doble etiqueta (`Millones` + `% Share`).
+* **¿Por qué este gráfico?** Ideal para comparar **pocas categorías discretas (5 dispositivos)** ordenadas de mayor a menor, resaltando la brecha entre el líder y los seguidores.
+* **Qué revela el análisis:**
+  * **🥇 Smart TV:** **30.28M horas (`53.6%`)** — concentra más de la mitad de todo el consumo mundial.
+  * **🥈 Móvil:** **13.12M horas (`23.2%`)** — segundo canal relevante, clave para consumo en tránsito.
+  * **🥉 Laptop (`6.91M` · `12.2%`), Tablet (`3.72M` · `6.6%`) y Consola (`2.42M` · `4.3%`)** completan el `23.1%` restante.
+* **Decisión sugerida:** Priorizar inversión UX/UI, streaming **4K/HDR**, audio envolvente y trailers interactivos en **Smart TV**, manteniendo una experiencia ágil de descarga offline en **Móvil**.
+
+---
+
+### 4️⃣ Gráfico de Barras Horizontales (`Horizontal Bar Chart`) — Top 10 Audiencia Global
+
+![Gráfico 4 — Top 10 Audiencia Global por País y Región](assets/04_top10_paises_audiencia_global.png)
+
+* **Tipo de gráfico:** Barras Horizontales (`matplotlib.axes.Axes.barh`) con **jerarquía cromática tipo podio** (**#1 Rosa Neón `#ff006e`**, **#2–#3 Dorado `#ffbe0b`**, **#4–#10 Azul Eléctrico `#3a86ff`**) y etiquetas enriquecidas con siglas regionales (`NA`, `SA`, `EU`, `Asia`).
+* **¿Por qué este gráfico?** Cuando existen **10 categorías con nombres largos**, la orientación horizontal evita textos rotados, mejora la legibilidad y facilita comparar el ranking de arriba hacia abajo.
+* **Qué revela el análisis:**
+  * **🥇 #1 Estados Unidos (`NA`):** **17.22M horas (`30.5%`)** — casi un tercio de la audiencia global.
+  * **🥈 #2 Brasil (`SA`):** **6.84M horas (`12.1%`)** y **🥉 #3 Reino Unido (`EU`):** **5.19M horas (`9.2%`)**.
+  * **🌎 Concentración:** El **Top 3** aporta el **51.8%** del consumo total, y el **Top 10** (completado por *México, India, Corea del Sur, Alemania, España, Japón y Francia*) concentra el **89.2%**.
+* **Decisión sugerida:** Focalizar doblajes prioritarios, alianzas locales y pauta publicitaria en el podio global (**EE. UU., Brasil, Reino Unido**) y acelerar retención en mercados clave en crecimiento (**México e India**).
+
+---
+
+## 🎞️ Dashboard Animado 360° (16:9 GIF)
+
+Además de las láminas estáticas de alta resolución, `main.py` renderiza una **animación progresiva sincronizada** en los 4 paneles usando `matplotlib.animation.FuncAnimation` y `Pillow`:
+
+![Dashboard Animado — Auditoría de Streaming Global 360°](dashboard_impacto_streaming_16_9_negro.gif)
+
+---
+
+## 📂 Estructura del Proyecto y Set de Datos
+
+```text
+auditoria__streaming__global__360__python/
+├── assets/
+│   ├── portada_auditoria_streaming_360.png       # Portada ejecutiva HD 16:9
+│   ├── 01_heatmap_semanal_generos.png            # Gráfico 1: Mapa de Calor
+│   ├── 02_evolucion_horaria_prime_time.png       # Gráfico 2: Serie Horaria
+│   ├── 03_consumo_por_dispositivo.png            # Gráfico 3: Barras Verticales
+│   └── 04_top10_paises_audiencia_global.png      # Gráfico 4: Barras Horizontales
+├── Auditoria_Streaming_Global_360.xlsx           # Dataset multi-hoja (2 hojas)
+├── main.py                                       # Dashboard 2x2 animado (.gif)
+├── generar_visuales.py                           # Generador de portada + 4 gráficos HD
+├── dashboard_impacto_streaming_16_9_negro.gif    # Animación exportada del dashboard
+├── Presentacion_Auditoria_Streaming_NeoBrutalista-v2.pptx
+├── requirements.txt                              # Dependencias reproducibles
+├── LICENSE                                       # Licencia MIT
+└── README.md
+```
+
+### 📋 Hojas del Excel (`Auditoria_Streaming_Global_360.xlsx`)
+
+| Hoja | Dimensiones | Descripción |
+| :--- | :---: | :--- |
+| **`1_Matriz_Semanal`** | `5 filas × 7 cols` | Matriz cruzada (`Genero` vs. `Lunes`–`Domingo`) en miles de horas vistas. |
+| **`2_Streaming_Global`** | `14,999 sesiones` | Registro transaccional con `Genero`, `Hora_Inicio`, `Dispositivo`, `Pais`, `Region` y `Horas_Vistas`. |
 
 ---
 
 ## 🛠️ Stack Tecnológico
 
-| Tecnología | Versión Recomendada | Rol en el Proyecto |
+| Tecnología | Versión | Rol en el Proyecto |
 | :--- | :---: | :--- |
-| **🐍 Python** | `3.10+` / `3.12` | Lenguaje núcleo de ejecución, automatización y control de flujo. |
-| **🐼 Pandas** | `2.0+` | Ingesta de Excel (`openpyxl`), limpieza de tipos y agrupaciones (`groupby`). |
-| **🔢 NumPy** | `1.26+` | Soporte numérico para operaciones vectorizadas y arreglos. |
-| **📊 Seaborn** | `0.13+` | Construcción estadística del Mapa de Calor (`heatmap`) y curvas (`lineplot`). |
-| **🎨 Matplotlib** | `3.8+` | Rejilla `GridSpec` 16:9, recuadros `patches.Rectangle` y motor `FuncAnimation`. |
-| **🎞️ Pillow** | `10.0+` | Renderizado y exportación portátil de la animación a formato **`.gif`**. |
-| **📗 OpenPyXL** | `3.1+` | Motor lector subyacente para archivos `.xlsx` en Pandas. |
+| **🐍 Python** | `3.10+` | Motor principal de procesamiento y automatización. |
+| **🐼 Pandas** | `2.0+` | Ingesta de Excel (`openpyxl`), limpieza de tipos y agregaciones. |
+| **🔢 NumPy** | `1.26+` | Soporte numérico y operaciones vectorizadas. |
+| **📊 Seaborn** | `0.13+` | Mapa de calor (`heatmap`) y curvas estadísticas (`lineplot`). |
+| **🎨 Matplotlib** | `3.8+` | `GridSpec` 16:9, anotaciones vectoriales (`patches`) y `FuncAnimation`. |
+| **🎞️ Pillow** | `10.0+` | Exportación del dashboard animado a `.gif`. |
+| **📗 OpenPyXL** | `3.1+` | Lectura nativa de libros `.xlsx`. |
 
 ---
 
-## ⚙️ Instalación, Entorno Virtual y Ejecución
-
-Sigue estos pasos en tu terminal para replicar el proyecto en un entorno aislado y limpio:
+## ⚙️ Instalación y Ejecución
 
 ### 1️⃣ Clonar el repositorio
 ```bash
-git clone https://github.com/tu-usuario/auditoria__streaming__global__360__python.git
+git clone https://github.com/JUANCITOPENA/auditoria__streaming__global__360__python.git
 cd auditoria__streaming__global__360__python
 ```
 
 ### 2️⃣ Crear y activar el entorno virtual (`venv`)
-
-* **En Windows (PowerShell / CMD):**
 ```bash
+# Windows (PowerShell / CMD)
 python -m venv venv
 venv\Scripts\activate
-```
 
-* **En macOS / Linux:**
-```bash
+# macOS / Linux
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3️⃣ Instalar las librerías necesarias
+### 3️⃣ Instalar dependencias
 ```bash
 pip install --upgrade pip
-pip install pandas numpy seaborn matplotlib pillow openpyxl
+pip install -r requirements.txt
 ```
 
-*(Opcional: si utilizas archivo `requirements.txt`, ejecuta `pip install -r requirements.txt`)*
-
-### 4️⃣ Ejecutar el script principal
-Asegúrate de que el archivo **`Auditoria_Streaming_Global_360.xlsx`** esté en la misma carpeta raíz que el script:
-```bash
-python auditoria_streaming_global_360.py
-```
-
-> **📤 Salida generada:** El programa abrirá la ventana interactiva en resolución **16:9** y exportará automáticamente el archivo **`dashboard_streaming_global_16_9.gif`** a 3 FPS.
+### 4️⃣ Ejecutar los scripts
+* **Generar la portada HD y los 4 gráficos individuales en `assets/`:**
+  ```bash
+  python generar_visuales.py
+  ```
+* **Ejecutar el Dashboard Animado 360° interactivo y exportar el `.gif`:**
+  ```bash
+  python main.py
+  ```
 
 ---
 
-## 🧩 Anatomía del Código por Bloques
-
-El script está diseñado de forma modular en **8 bloques** para facilitar su mantenimiento y explicación didáctica:
+## 🧩 Anatomía del Código por Bloques (`main.py`)
 
 * **`BLOQUE 0` — Importación de Librerías:** Carga `pandas`, `numpy`, `seaborn`, `matplotlib`, `patches` y `FuncAnimation`.
 * **`BLOQUE 1` — Ingesta y Transformación:** Lee ambas hojas del Excel, sanea valores numéricos y calcula los rankings en millones (`1e6`) y etiquetas regionales (`map_reg`).
@@ -157,30 +223,14 @@ El script está diseñado de forma modular en **8 bloques** para facilitar su ma
 
 ---
 
-## 📸 Capturas de Pantalla del Código y Dashboard
+## 🚀 Matriz de Decisiones Estratégicas
 
-> *Nota: Coloca tus imágenes dentro de la carpeta `assets/` del repositorio para que se visualicen automáticamente en GitHub.*
-
-### 💻 Vista del Código Estructurado por Bloques
-```markdown
-![Captura del Código Python](assets/captura_codigo_bloques.png)
-```
-
-### 📊 Resultado Final — Dashboard Animado 360° (16:9)
-```markdown
-![Dashboard Streaming Global 360](dashboard_streaming_global_16_9.gif)
-```
-
----
-
-## 🚀 Decisiones Estratégicas Recomendadas
-
-Con base en la evidencia visual generada por el dashboard, se proponen **4 acciones inmediatas**:
-
-1. **🎬 Calendario de Estrenos:** Programar los lanzamientos de **Acción** los **viernes y sábados a las 8:00 PM**, y reservar los **domingos a las 8:00 PM** para estrenos de **Ciencia Ficción**.
-2. **📺 Optimización de Experiencia Smart TV:** Priorizar la interfaz, trailers interactivos y calidad 4K/HDR en **Smart TV**, al ser el dispositivo con mayor volumen de horas vistas.
-3. **🌍 Campañas Regionales Focalizadas:** Concentrar la pauta publicitaria y doblajes prioritarios en el podio global (**Estados Unidos, Brasil y Reino Unido**) y en mercados clave de habla hispana (**México**).
-4. **⏱️ Reubicación de Documentales:** Evitar competir con documentales en el bloque de las `20:00` hrs y posicionarlos en franjas de tarde (`17:00`–`19:00`) o recomendaciones personalizadas.
+| Área | Evidencia del Dashboard | Acción Inmediata |
+| :--- | :--- | :--- |
+| **🎬 Programación** | Acción lidera viernes (`2,800k`) y sábado (`3,400k`); Ciencia Ficción toma el relevo el domingo (`3,100k`). | Calendario diferenciado: Acción Vie–Sáb y Sci-Fi Dom a las **20:00 hrs**. |
+| **📺 Producto / UX** | **Smart TV** concentra el **53.6%** (`30.28M` horas) del consumo global. | Priorizar roadmap 4K/HDR, navegación rápida en TV y previews automáticos. |
+| **🌍 Marketing Global** | **EE. UU., Brasil y Reino Unido** suman el **51.8%** del consumo total. | Concentrar pauta, campañas de estreno y doblajes premium en el Top 3 + México/India. |
+| **⏱️ Catálogo Nicho** | **Documentales** tiene su pico en `1.48M` a las `20:00` hrs, muy por debajo de Acción/Sci-Fi. | Evitar choque frontal en Prime Time; impulsar descubrimiento en tarde (`17:00–19:00`) y recomendaciones personalizadas. |
 
 ---
 
