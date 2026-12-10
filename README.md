@@ -36,17 +36,18 @@
 ## 📑 Tabla de Contenidos
 
 1. [🎯 Planteamiento del Problema](#-planteamiento-del-problema)
-2. [🖼️ Galería Analítica: 4 Gráficos Separados por Tipo de Visualización](#️-galería-analítica-4-gráficos-separados-por-tipo-de-visualización)
+2. [📂 Set de Datos (3 Hojas), EDA y Capturas de Datos](#-set-de-datos-3-hojas-eda-y-capturas-de-datos)
+3. [🖼️ Galería Analítica: 4 Gráficos Separados por Tipo de Visualización](#️-galería-analítica-4-gráficos-separados-por-tipo-de-visualización)
    - [1️⃣ Mapa de Calor (Heatmap) — Consumo Semanal por Género](#1️⃣-mapa-de-calor-heatmap--consumo-semanal-por-género)
    - [2️⃣ Gráfico de Líneas (Serie Temporal) — Evolución Horaria y Prime Time](#2️⃣-gráfico-de-líneas-serie-temporal--evolución-horaria-y-prime-time)
    - [3️⃣ Gráfico de Barras Verticales — Ranking por Dispositivo](#3️⃣-gráfico-de-barras-verticales--ranking-por-dispositivo)
    - [4️⃣ Gráfico de Barras Horizontales — Top 10 Audiencia Global](#4️⃣-gráfico-de-barras-horizontales--top-10-audiencia-global)
-3. [🎞️ Dashboard Animado 360° (16:9 GIF)](#-dashboard-animado-360-169-gif)
-4. [📂 Estructura del Proyecto y Set de Datos](#-estructura-del-proyecto-y-set-de-datos)
-5. [🛠️ Stack Tecnológico](#-stack-tecnológico)
-6. [⚙️ Instalación y Ejecución](#️-instalación-y-ejecución)
-7. [🧩 Anatomía del Código por Bloques](#-anatomía-del-código-por-bloques)
-8. [🚀 Matriz de Decisiones Estratégicas](#-matriz-de-decisiones-estratégicas)
+4. [🎞️ Dashboard Animado 360° (16:9 GIF)](#-dashboard-animado-360-169-gif)
+5. [📁 Estructura del Proyecto](#-estructura-del-proyecto)
+6. [🛠️ Stack Tecnológico](#-stack-tecnológico)
+7. [⚙️ Instalación y Ejecución](#️-instalación-y-ejecución)
+8. [🧩 Anatomía del Código por Bloques](#-anatomía-del-código-por-bloques)
+9. [🚀 Matriz de Decisiones Estratégicas](#-matriz-de-decisiones-estratégicas)
 
 ---
 
@@ -57,6 +58,36 @@ Las plataformas de **streaming bajo demanda (OTT)** generan millones de eventos 
 * ❌ **Ceguera de programación semanal:** No es evidente qué género domina cada día ni en qué jornada ocurre el relevo de preferencia de la audiencia.
 * ❌ **Desperdicio de presupuesto en estrenos:** Lanzar títulos insignia fuera de la **ventana de máxima concurrencia (Prime Time)** reduce el alcance inicial y la retención.
 * ❌ **Falta de priorización geográfica y de hardware:** Sin cruzar **horas vistas por país, región y dispositivo**, se asigna el mismo presupuesto a mercados o pantallas de bajo retorno.
+
+---
+
+## 📂 Set de Datos (3 Hojas), EDA y Capturas de Datos
+
+El proyecto se alimenta del libro multi-hoja **`Auditoria_Streaming_Global_360.xlsx`**, estructurado en **3 hojas complementarias** con consistencia total entre el consolidado semanal (`56,450k` horas) y el detalle transaccional (`56.45M` horas):
+
+| Hoja de Excel | Dimensiones | Calidad de Datos | Contenido y Propósito Analítico |
+| :--- | :---: | :---: | :--- |
+| **`1_Matriz_Semanal`** | `5 géneros × 7 días` | `0` nulos en matriz | Tabla cruzada de consumo semanal por género (`Lunes` a `Domingo`) en miles de horas. |
+| **`2_Streaming_Global`** | `14,999 filas × 9 cols` | `0` nulos (`100%` completa) | Registro transaccional granular por sesión (`ID_Sesion`, `Dia_Semana`, `Hora_Inicio`, `Genero`, `Horas_Vistas`, `Dispositivo`, `Pais`, `Region`, `Retencion_Pct`). |
+| **`3_Resumen_Paises`** | `17 países × 6 cols` | `0` nulos (`100%` completa) | Consolidado geográfico con sesiones totales, horas vistas totales/miles y `Retencion_Promedio_Pct`. |
+
+### 🔬 Análisis Exploratorio de Datos (EDA) — Estadísticas Descriptivas
+
+| Variable (`2_Streaming_Global`) | Mínimo | Media | Mediana | Máximo | Lectura Analítica |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`Horas_Vistas` (por sesión)** | `284.33` | `3,763.58` | `3,126.64` | `25,467.78` | Distribución asimétrica positiva (media > mediana), impulsada por sesiones de alto impacto en Prime Time y Smart TV. |
+| **`Retencion_Pct` (%)** | `35.0%` | `70.9%` | `71.0%` | `100.0%` | Retención sumamente estable y simétrica (~71% promedio), consistente entre los 17 mercados (`70.1%`–`72.6%`). |
+
+### 📸 Capturas Visuales de las 3 Hojas del Dataset
+
+#### 1️⃣ Hoja 1: `1_Matriz_Semanal` (Matriz Semanal + Totales)
+![Captura Hoja 1 — 1_Matriz_Semanal](assets/dataset_hoja1_matriz_semanal.png)
+
+#### 2️⃣ Hoja 2: `2_Streaming_Global` (Muestra Transaccional de 14,999 Sesiones)
+![Captura Hoja 2 — 2_Streaming_Global](assets/dataset_hoja2_streaming_global.png)
+
+#### 3️⃣ Hoja 3: `3_Resumen_Paises` (Consolidado Completo de 17 Países)
+![Captura Hoja 3 — 3_Resumen_Paises](assets/dataset_hoja3_resumen_paises.png)
 
 ---
 
@@ -130,7 +161,7 @@ Además de las láminas estáticas de alta resolución, `main.py` renderiza una 
 
 ---
 
-## 📂 Estructura del Proyecto y Set de Datos
+## 📁 Estructura del Proyecto
 
 ```text
 auditoria__streaming__global__360__python/
@@ -139,23 +170,20 @@ auditoria__streaming__global__360__python/
 │   ├── 01_heatmap_semanal_generos.png            # Gráfico 1: Mapa de Calor
 │   ├── 02_evolucion_horaria_prime_time.png       # Gráfico 2: Serie Horaria
 │   ├── 03_consumo_por_dispositivo.png            # Gráfico 3: Barras Verticales
-│   └── 04_top10_paises_audiencia_global.png      # Gráfico 4: Barras Horizontales
-├── Auditoria_Streaming_Global_360.xlsx           # Dataset multi-hoja (2 hojas)
+│   ├── 04_top10_paises_audiencia_global.png      # Gráfico 4: Barras Horizontales
+│   ├── dataset_hoja1_matriz_semanal.png          # Captura visual Hoja 1 Excel
+│   ├── dataset_hoja2_streaming_global.png        # Captura visual Hoja 2 Excel
+│   └── dataset_hoja3_resumen_paises.png          # Captura visual Hoja 3 Excel
+├── Auditoria_Streaming_Global_360.xlsx           # Dataset multi-hoja (3 hojas)
 ├── main.py                                       # Dashboard 2x2 animado (.gif)
 ├── generar_visuales.py                           # Generador de portada + 4 gráficos HD
+├── generar_capturas_dataset.py                   # Generador de capturas de las 3 hojas + EDA
 ├── dashboard_impacto_streaming_16_9_negro.gif    # Animación exportada del dashboard
 ├── Presentacion_Auditoria_Streaming_NeoBrutalista-v2.pptx
 ├── requirements.txt                              # Dependencias reproducibles
 ├── LICENSE                                       # Licencia MIT
 └── README.md
 ```
-
-### 📋 Hojas del Excel (`Auditoria_Streaming_Global_360.xlsx`)
-
-| Hoja | Dimensiones | Descripción |
-| :--- | :---: | :--- |
-| **`1_Matriz_Semanal`** | `5 filas × 7 cols` | Matriz cruzada (`Genero` vs. `Lunes`–`Domingo`) en miles de horas vistas. |
-| **`2_Streaming_Global`** | `14,999 sesiones` | Registro transaccional con `Genero`, `Hora_Inicio`, `Dispositivo`, `Pais`, `Region` y `Horas_Vistas`. |
 
 ---
 
@@ -202,6 +230,10 @@ pip install -r requirements.txt
 * **Generar la portada HD y los 4 gráficos individuales en `assets/`:**
   ```bash
   python generar_visuales.py
+  ```
+* **Generar las 3 capturas visuales de las hojas del Excel y estadísticas EDA:**
+  ```bash
+  python generar_capturas_dataset.py
   ```
 * **Ejecutar el Dashboard Animado 360° interactivo y exportar el `.gif`:**
   ```bash
