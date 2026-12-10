@@ -11,7 +11,7 @@
 
 <br/>
 
-![Portada — Auditoría de Streaming Global 360°](assets/portada_auditoria_streaming_360.png)
+![Portada Animada — Auditoría de Streaming Global 360°](assets/dashboard_ejecutivo_streaming_360_negro.gif)
 
 > **Autor:** Ing. Juancito Peña · Data Analytics & Visualization  
 > **Propósito:** Transformar **14,999 sesiones globales (`56.45M` horas vistas)** en un **Dashboard Panorámico 16:9** (estático HD + animado en GIF) y una **suite de 4 visualizaciones individuales especializadas** que responden **qué**, **cuándo**, **dónde** y **desde qué pantalla** consume la audiencia mundial.
@@ -93,7 +93,7 @@ El proyecto se alimenta del libro multi-hoja **`Auditoria_Streaming_Global_360.x
 
 ## 🖼️ Galería Analítica: 4 Gráficos Separados por Tipo de Visualización
 
-Para facilitar presentaciones ejecutivas, auditorías por área y lectura sin saturación visual, el dashboard 360° fue descompuesto en **4 gráficos individuales en alta resolución (180 DPI)** generados automáticamente por [`generar_visuales.py`](generar_visuales.py).
+Para facilitar presentaciones ejecutivas, auditorías por área y lectura sin saturación visual, el dashboard 360° se acompaña de **4 gráficos individuales en alta resolución (180 DPI)** almacenados en `assets/`.
 
 ---
 
@@ -166,22 +166,21 @@ Además de las láminas estáticas de alta resolución, `main.py` renderiza una 
 ```text
 auditoria__streaming__global__360__python/
 ├── assets/
-│   ├── portada_auditoria_streaming_360.png       # Portada ejecutiva HD 16:9
-│   ├── 01_heatmap_semanal_generos.png            # Gráfico 1: Mapa de Calor
-│   ├── 02_evolucion_horaria_prime_time.png       # Gráfico 2: Serie Horaria
-│   ├── 03_consumo_por_dispositivo.png            # Gráfico 3: Barras Verticales
-│   ├── 04_top10_paises_audiencia_global.png      # Gráfico 4: Barras Horizontales
-│   ├── dataset_hoja1_matriz_semanal.png          # Captura visual Hoja 1 Excel
-│   ├── dataset_hoja2_streaming_global.png        # Captura visual Hoja 2 Excel
-│   └── dataset_hoja3_resumen_paises.png          # Captura visual Hoja 3 Excel
-├── Auditoria_Streaming_Global_360.xlsx           # Dataset multi-hoja (3 hojas)
-├── main.py                                       # Dashboard 2x2 animado (.gif)
-├── generar_visuales.py                           # Generador de portada + 4 gráficos HD
-├── generar_capturas_dataset.py                   # Generador de capturas de las 3 hojas + EDA
-├── dashboard_impacto_streaming_16_9_negro.gif    # Animación exportada del dashboard
+│   ├── dashboard_ejecutivo_streaming_360_negro.gif  # Portada animada 16:9
+│   ├── portada_auditoria_streaming_360.png          # Portada estática HD 16:9
+│   ├── 01_heatmap_semanal_generos.png               # Gráfico 1: Mapa de Calor
+│   ├── 02_evolucion_horaria_prime_time.png          # Gráfico 2: Serie Horaria
+│   ├── 03_consumo_por_dispositivo.png               # Gráfico 3: Barras Verticales
+│   ├── 04_top10_paises_audiencia_global.png         # Gráfico 4: Barras Horizontales
+│   ├── dataset_hoja1_matriz_semanal.png             # Captura visual Hoja 1 Excel
+│   ├── dataset_hoja2_streaming_global.png           # Captura visual Hoja 2 Excel
+│   └── dataset_hoja3_resumen_paises.png             # Captura visual Hoja 3 Excel
+├── Auditoria_Streaming_Global_360.xlsx              # Dataset multi-hoja (3 hojas)
+├── main.py                                          # Dashboard ejecutivo 2x2 animado (.gif)
+├── dashboard_impacto_streaming_16_9_negro.gif       # Animación previa del dashboard
 ├── Presentacion_Auditoria_Streaming_NeoBrutalista-v2.pptx
-├── requirements.txt                              # Dependencias reproducibles
-├── LICENSE                                       # Licencia MIT
+├── requirements.txt                                 # Dependencias reproducibles
+├── LICENSE                                          # Licencia MIT
 └── README.md
 ```
 
@@ -226,19 +225,12 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4️⃣ Ejecutar los scripts
-* **Generar la portada HD y los 4 gráficos individuales en `assets/`:**
-  ```bash
-  python generar_visuales.py
-  ```
-* **Generar las 3 capturas visuales de las hojas del Excel y estadísticas EDA:**
-  ```bash
-  python generar_capturas_dataset.py
-  ```
-* **Ejecutar el Dashboard Animado 360° interactivo y exportar el `.gif`:**
-  ```bash
-  python main.py
-  ```
+### 4️⃣ Ejecutar el script principal
+```bash
+python main.py
+```
+
+> **📤 Salida generada:** Abre la ventana interactiva 16:9 y exporta automáticamente el archivo **`dashboard_ejecutivo_streaming_360.gif`** a 3 FPS.
 
 ---
 
